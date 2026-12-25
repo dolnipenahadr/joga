@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="cs"><head><meta charset="utf-8">
+<title>Jóga na dnešek</title>
+<meta name="description" content="Jóga na míru dnešku: před spaním, ráno, přes den a stabilizace.">
+<meta name="robots" content="noindex">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="ikona-180.png">
+<link rel="icon" href="ikona-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Jóga">
+<meta name="theme-color" content="#ffc02e">
+<style>
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(figtree-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Figtree;font-weight:300 900;font-display:swap;src:url(figtree-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+@font-face{font-family:Gabarito;font-weight:400 900;font-display:swap;src:url(gabarito-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:Gabarito;font-weight:400 900;font-display:swap;src:url(gabarito-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{color-scheme:light dark;--bg:light-dark(#fff,#2a1028);--ink:light-dark(#33122f,#fff1d6);--soft:light-dark(#6d4d69,#d3b6cd);--sun:light-dark(#ffc02e,#4a1c46);--disc:light-dark(#ffe08a,#6d2f66);--line:light-dark(#e6dbe4,#563152);--acc:#d92662;--floor:light-dark(#e79a10,#7a3a72);--skin:light-dark(#a35a35,#c9794d);--skin2:light-dark(#7f4326,#955432);--top:light-dark(#4b2a78,#f3d9a4);--hair:light-dark(#2b0f27,#170615);--halo:light-dark(#ffe9b0,#4a1c46);--rim:light-dark(rgba(60,10,45,.34),rgba(20,3,18,.55));--sh:rgba(50,5,45,.2);--cuff:light-dark(#f0628f,#f0769c);--lip:light-dark(#8a2338,#8a2338);--blush:rgba(226,60,90,.32);--shine:light-dark(#7a4a72,#6b4066);--arr:light-dark(#0b6b63,#7fe3d4);--leg:#d92662;--leg2:#a01445}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}:root[data-mode=vecer]{color-scheme:dark}
+[data-mode=vecer] #stage .d{animation-duration:10s}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;padding-top:18px}
+.modes button{min-height:58px;padding:6px;border-radius:16px;border:1.5px solid var(--ink);font-weight:700;line-height:1.2}
+.modes [aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Gabarito,Figtree,sans-serif;line-height:1.08;margin:0}
+h1{font-size:clamp(34px,8vw,50px)}h2{font-size:26px}h3{font-size:18px}
+p{margin:0}
+main{padding-bottom:96px}
+.w{max-width:940px;margin:auto;padding-inline:18px}
+.sun{background:var(--sun)}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;min-height:44px;touch-action:manipulation}
+:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+svg.f{display:block;width:100%;height:auto}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:12px;padding-top:26px}
+.hero>div:first-child{align-self:center;padding-bottom:20px}
+.hero p{margin-top:10px}
+fieldset{border:0;margin:0;padding:0}
+legend{font-weight:700;padding:0;margin-bottom:6px}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px 28px;padding-block:22px}
+.ch{display:flex;flex-wrap:wrap;gap:7px}
+.ch button{padding:0 14px;border-radius:22px;border:1.5px solid var(--line)}
+.ch [aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg);font-weight:600}
+.go{background:var(--acc);color:#fff;font-weight:700;font-size:18px;border-radius:28px;min-height:56px;padding:0 28px}
+.alt{border:1.5px solid var(--ink);border-radius:28px;min-height:56px;padding:0 20px;font-weight:600}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.plan{padding-top:20px;border-top:1.5px solid var(--line)}
+ol,ul{list-style:none;margin:16px 0 0;padding:0}
+.st{display:grid;grid-template-columns:84px minmax(0,1fr) auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
+.st .pic{background:var(--sun);border-radius:12px;padding:4px}
+.st small,.soft{color:var(--soft);font-size:14px}
+.tiny{min-width:44px;font-weight:600;font-size:14px;color:var(--soft);padding:0 6px}
+nav{position:fixed;inset:auto 0 0;background:light-dark(#33122f,#1a0719);color:#fff1d6;display:flex;justify-content:center;z-index:2;padding-bottom:env(safe-area-inset-bottom,0px)}
+nav a{flex:1;max-width:200px;text-align:center;padding:16px 4px;color:inherit;text-decoration:none;font-weight:600}
+nav a[aria-current]{box-shadow:inset 0 4px var(--acc)}
+.head{padding-block:26px 20px}
+.lib{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));gap:24px;padding-block:20px}
+.lib .pic{background:var(--sun);border-radius:18px;padding:8px 12px;margin-bottom:10px}
+.fe{color:var(--arr);font-weight:600;margin-top:4px}.sm{min-height:44px;margin-top:10px;padding:0 16px}
+.tg{padding:0 12px;border-radius:22px;border:1.5px solid var(--ink)}.tg[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:600}.tg[aria-pressed=false]{text-decoration:line-through}
+#vol{accent-color:var(--acc);height:44px;flex:1;max-width:260px}#play .topr{gap:4px}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:18px}
+.nums b{display:block;font:700 42px/1 Gabarito,sans-serif}
+.hist li{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.hist li>div{flex:1}
+#play{position:fixed;inset:0;z-index:5;background:var(--sun);display:flex;flex-direction:column;align-items:center;text-align:center;padding:12px 18px calc(18px + env(safe-area-inset-bottom,0px));overflow:auto}
+#play>*{flex:none}
+#play .bar{width:100%;max-width:640px;height:6px;border-radius:3px;background:var(--floor)}
+#play .bar i{display:block;height:100%;width:0;border-radius:3px;background:var(--acc)}
+#play .topr{display:flex;justify-content:space-between;width:100%;max-width:640px}
+#stage{position:relative;width:min(100%,50vh,560px);margin:auto}
+#stage .d{position:absolute;inset:4% 12%;aspect-ratio:1;border-radius:50%;background:var(--disc);animation:br 9s ease-in-out infinite}
+#stage svg{position:relative}
+@keyframes br{50%{transform:scale(1.08)}}
+#time{font:700 64px/1 Gabarito,sans-serif;font-variant-numeric:tabular-nums}
+#cue{max-width:46ch;margin:8px 0 0;text-align:left;list-style:decimal;padding-left:22px}#cue li{margin-bottom:3px}#cue li::marker{font-weight:700;color:var(--acc)}[data-mode=vecer] #cue li::marker{color:var(--arr)}
+#feelAt{color:var(--arr);font-weight:700;margin:6px 0;max-width:46ch}
+.ctl{display:flex;gap:12px;align-items:center;margin-top:8px}
+.ctl button{padding:0 16px;font-weight:600}.ctl .go{min-width:150px}
+#done{position:fixed;inset:0;z-index:6;background:var(--sun);display:grid;place-content:center;justify-items:center;text-align:center;gap:16px;padding:20px;overflow:auto}
+#done .pic{width:min(300px,80vw)}
+#done .ch{justify-content:center}#done .ch button{border-color:var(--ink)}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+@media(max-width:480px){.hero{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+</style></head><body>
+<main>
+<section id="v-dnes">
+ <div class="sun"><div class="w hero"><div><h1>Jóga na dnešek</h1><p id="sum"></p></div><div id="heroPic"></div></div></div>
+ <div class="w"><div class="modes" id="modes" role="group" aria-label="Kategorie"></div><div class="form" id="form"></div>
+ <fieldset id="mus" style="padding-bottom:22px"><legend>Hudba při cvičení</legend><div class="ch" id="mk"></div>
+ <div class="row" id="mrow" style="margin-top:12px"><label for="vol">Hlasitost</label><input type="range" id="vol" min="5" max="100" step="5"><button class="alt sm" id="demo" style="margin:0">Poslechnout ukázku</button></div><p class="soft" id="mst" role="status"></p></fieldset>
+ <div class="plan"><h2 id="ptitle"></h2>
+ <div class="row" style="margin-top:14px"><button class="go" id="start">Začít cvičit</button><button class="alt" id="again">Jiná sestava</button><button class="tiny" id="undo" hidden>Vrátit změnu</button></div>
+ <ol id="list"></ol><p class="soft" style="margin-top:16px">Když něco zabolí, z pozice vystup. Po úrazu, operaci nebo v těhotenství se nejdřív poraď s lékařem.</p></div></div>
+</section>
+<section id="v-pozice" hidden><div class="sun"><div class="w head"><h1>Pozice</h1><p id="cnt" style="margin-top:8px"></p></div></div>
+ <div class="w"><div class="ch" id="flt" style="padding-top:18px"></div><div class="lib" id="lib"></div></div></section>
+<section id="v-historie" hidden><div class="sun"><div class="w head"><h1>Historie</h1><div class="nums" id="nums"></div></div></div>
+ <div class="w"><ul class="hist" id="hist"></ul><p class="soft" id="where" style="margin-top:16px"></p></div></section>
+</main>
+<nav><a href="#dnes">Dnes</a><a href="#pozice">Pozice</a><a href="#historie">Historie</a></nav>
+<div id="play" hidden role="dialog" aria-label="Cvičení">
+ <div class="topr"><button id="quit">Ukončit</button><button id="replay">Ukázat pohyb</button><button id="voice" class="tg">Hlas</button><button id="music" class="tg">Hudba</button></div><div class="bar"><i id="prog"></i></div>
+ <p id="pst" class="soft" role="status"></p><div id="stage"><div class="d"></div><div id="fig"></div></div>
+ <h2 id="nm"></h2><p id="side"></p><div id="time"></div><ol id="cue"></ol><p id="feelAt"></p><p class="soft" id="next"></p>
+ <div class="ctl"><button id="prev">Zpět</button><button class="go" id="pause">Pauza</button><button id="skip">Další</button></div>
+</div>
+<div id="done" hidden role="dialog" aria-label="Hotovo"><div class="pic" id="dpic"></div><h1>Hotovo</h1><p id="dtxt"></p><p>Jak se teď cítíš?</p><div class="ch" id="feel"></div></div>
+<script>{
+const $=i=>document.getElementById(i);
+// ph: 1 rozehřátí, 2 ve stoje, 3 na zemi. e: náročnost 1-3. s: dvě strany. x: zatěžuje k=kolena w=zápěstí b=bedra
+// f: úhly ve stupních (0 vpravo, 90 nahoru): t trup, c prohnutí, h hlava, A/B paže, L/R nohy
+const P=[
+{id:'sed',n:'Klidný sed',ph:0,e:1,a:'',d:'Sedni si pohodlně se zkříženýma nohama. Narovnej záda, uvolni ramena a dýchej nosem.',f:{fr:1,t:90,h:90,A:[-70,-35],B:[-110,-145],L:[-8,190],R:[188,-10]}},
+{id:'krk',n:'Úklon hlavy vsedě',ph:1,e:1,s:1,a:'krk ramena',d:'Nech ucho klesat k rameni. Druhé rameno drž dole a na hlavu netlač.',f:{fr:1,t:90,h:52,A:[-70,-35],B:[-110,-145],L:[-8,190],R:[188,-10]}},
+{id:'uklon',n:'Úklon vsedě',ph:1,e:1,s:1,a:'zada ramena',d:'Jednu ruku opři o zem, druhou natáhni přes hlavu. Obě sedací kosti nech na zemi.',f:{fr:1,t:74,c:5,h:56,A:[-58,-74],B:[86,52],L:[-8,190],R:[188,-10]}},
+{id:'kocka',n:'Kočka a kráva',ph:1,e:1,a:'zada krk',x:'kw',d:'Na všech čtyřech. S výdechem vyhrb záda, s nádechem je prohni a zvedni hrudník. Střídej podle dechu.',f:{t:7,c:15,h:-50,A:[-90,-90],B:[-86,-90],L:[-90,180,180],R:[-86,180,180]}},
+{id:'jehla',n:'Provlečení jehly',ph:1,e:1,s:1,a:'ramena zada krk',x:'k',d:'Z kleku na čtyřech provleč jednu paži pod tělem a polož rameno i spánek na zem.',f:{t:-32,h:-2,A:[184,184],B:[-16,-4],L:[-90,180,180],R:[-86,180,180]}},
+{id:'stene',n:'Protažené štěně',ph:1,e:1,a:'ramena zada',x:'k',d:'Boky drž nad koleny, ruce sunuj dopředu a nech hrudník klesat k zemi.',f:{t:-31,c:-5,h:-5,A:[-8,-8],B:[-4,-10],L:[-90,180,180],R:[-86,180,180]}},
+{id:'dite',n:'Pozice dítěte',ph:1,e:1,a:'zada kycle ramena',x:'k',d:'Sedni si na paty, čelo polož na zem a paže natáhni dopředu. Dýchej do zad.',f:{t:-8,c:9,h:-6,A:[-20,-3],B:[-14,-8],L:[-30,180,180],R:[-26,182,180]}},
+{id:'hora',n:'Hora',ph:2,e:1,a:'cele',d:'Stůj na celých chodidlech, stehna aktivní, ramena dolů. Temeno hlavy táhni vzhůru.',f:{fr:1,t:90,h:90,A:[-78,-86],B:[-102,-94],L:[-89,-90,-35],R:[-91,-90,215]}},
+{id:'vzpaz',n:'Vzpažení ve stoje',ph:2,e:1,a:'ramena zada cele',d:'S nádechem zvedni paže nad hlavu. Žebra nech stažená a bedra neprohýbej.',f:{t:90,h:90,fr:1,A:[78,92],B:[102,88],L:[-89,-90,-35],R:[-91,-90,215]}},
+{id:'pulmesic',n:'Úklon ve stoje',ph:2,e:1,s:1,a:'zada ramena',d:'Zpevni nohy, natáhni paže nad hlavu a ukloň se do strany. Hrudník drž otevřený.',f:{t:74,c:5,h:58,fr:1,A:[52,45],B:[68,42],L:[-89,-90,-35],R:[-91,-90,215]}},
+{id:'predklon',n:'Předklon ve stoje',ph:2,e:1,a:'nohy zada',x:'b',d:'Předkloň se z kyčlí a klidně pokrč kolena. Hlavu a krk nech volně viset.',f:{t:-78,c:9,h:-96,A:[-70,-34],B:[-74,-30],L:[-79,-81,0],R:[-82,-83,0]}},
+{id:'pul',n:'Poloviční předklon',ph:2,e:1,a:'nohy zada',x:'b',d:'Mírně pokrč kolena a ruce opři o stehna nebo holeně. Záda narovnej do délky a dívej se kousek před sebe.',f:{t:-8,h:0,A:[-145,-145],B:[-142,-144],L:[-68,-102,0],R:[-71,-101,0]}},
+{id:'zidle',n:'Židle',ph:2,e:2,a:'nohy stred',x:'k',d:'Pokrč kolena a sedni si dozadu jako na židli. Váhu drž na patách, paže natáhni vzhůru.',f:{t:62,h:66,A:[62,64],B:[70,68],L:[-28,-118,0],R:[-33,-116,0]}},
+{id:'pes',n:'Pes hlavou dolů',ph:2,e:2,a:'nohy ramena zada cele',x:'w',d:'Odtlač se rukama od země a zvedni boky. Kolena klidně pokrč, důležitá jsou dlouhá záda.',f:{t:-40,h:-62,A:[-39,-39],B:[-43,-36],L:[-120,-122,0],R:[-124,-120,0]}},
+{id:'prkno',n:'Prkno',ph:2,e:3,a:'stred ramena',x:'w',d:'Ramena nad zápěstím, tělo v jedné přímce. Zpevni břicho a nenech boky propadnout.',f:{t:16,h:10,A:[-90,-90],B:[-86,-92],L:[196,196,-70],R:[197,196,-70]}},
+{id:'vypad',n:'Nízký výpad',ph:2,e:1,s:1,a:'kycle nohy',x:'k',d:'Zadní koleno polož na zem, přední drž nad kotníkem. Boky nech klesat dopředu a dolů.',f:{t:90,h:90,A:[80,88],B:[98,92],L:[10,-90,0],R:[-130,180,180]}},
+{id:'jester',n:'Ještěrka',ph:2,e:2,s:1,a:'kycle',x:'kw',d:'Z výpadu polož obě ruce na vnitřní stranu přední nohy. Hrudník táhni dopředu.',f:{t:20,h:20,A:[-95,-90],B:[-85,-88],L:[10,-90,0],R:[-130,180,180]}},
+{id:'b1',n:'Bojovník jedna',ph:2,e:2,s:1,a:'nohy kycle cele',d:'Přední koleno pokrč nad kotník, zadní nohu natáhni a zatlač patu do země. Paže vzhůru.',f:{t:90,h:90,A:[80,88],B:[98,92],L:[-10,-90,0],R:[214,214,0]}},
+{id:'b2',n:'Bojovník dva',ph:2,e:2,s:1,a:'nohy kycle cele',d:'Boky otevři do strany a rozpaž. Přední koleno míří nad prsty, pohled přes přední ruku.',f:{fr:1,t:90,h:90,A:[0,0],B:[180,180],L:[-10,-90,0],R:[214,214,0]}},
+{id:'uhel',n:'Rozšířený boční úhel',ph:2,e:2,s:1,a:'kycle nohy zada',d:'Předloktí opři o přední stehno a horní paži natáhni přes hlavu. Dlouhá linie od paty po prsty.',f:{fr:1,t:32,h:32,A:[-90,5],B:[45,35],L:[-10,-90,0],R:[214,214,0]}},
+{id:'troj',n:'Trojúhelník',ph:2,e:2,s:1,a:'nohy kycle zada',d:'Obě nohy natažené. Vytáhni se do strany a ruku polož na holeň, druhou paži zvedni ke stropu.',f:{fr:1,t:-8,h:-6,A:[-90,-90],B:[90,90],L:[-60,-60,0],R:[-120,-120,180]}},
+{id:'bohyne',n:'Bohyně',ph:2,e:2,a:'kycle nohy',x:'k',d:'Široký stoj, špičky ven. Klesni do dřepu, kolena tlač nad prsty a lokty drž v úrovni ramen.',f:{fr:1,t:90,h:90,A:[0,90],B:[180,90],L:[-22,-90,0],R:[202,270,180]}},
+{id:'siroky',n:'Široký předklon',ph:2,e:1,a:'nohy zada',x:'b',d:'Rozkroč se, předkloň se z kyčlí a ruce opři o zem. Hlavu nech volnou.',f:{fr:1,bk:1,tl:.62,t:-90,h:-90,A:[215,-62],B:[-35,242],L:[-62,-62,-20],R:[-118,-118,200]}},
+{id:'strom',n:'Strom',ph:2,e:2,s:1,a:'nohy kycle stred',d:'Chodidlo opři o stehno nebo lýtko, nikdy o koleno. Najdi si před sebou pevný bod.',f:{fr:1,t:90,h:90,A:[62,115],B:[118,65],L:[-90,-90,-50],R:[205,-29]}},
+{id:'b3',n:'Bojovník tři',ph:2,e:3,s:1,a:'stred nohy',x:'b',d:'Přenes váhu na jednu nohu, druhou zvedni za sebe. Tělo drž v rovině, stojné koleno lehce pokrčené.',f:{t:4,h:6,A:[4,4],B:[-2,2],L:[-88,-92,0],R:[177,177,190]}},
+{id:'drep',n:'Hluboký dřep',ph:2,e:2,a:'kycle zada',x:'k',d:'Klesni do dřepu, spoj dlaně a lokty jemně tlač kolena od sebe. Pod paty si můžeš dát deku.',f:{t:76,h:84,A:[-42,65],B:[-48,60],L:[38,-116,0],R:[30,-112,0]}},
+{id:'sfinga',n:'Sfinga',ph:3,e:1,a:'zada',d:'Lehni si na břicho a opři se o předloktí. Lokty pod rameny, ramena daleko od uší.',f:{t:25,c:-6,h:60,A:[-90,0],B:[-86,0],L:[180,180,180],R:[181,180,180]}},
+{id:'kobra',n:'Kobra',ph:3,e:2,a:'zada ramena',x:'bw',d:'Dlaně vedle hrudníku. Zvedni hrudník hlavně silou zad, lokty nech pokrčené.',f:{t:34,c:-8,h:65,A:[-125,-45],B:[-120,-48],L:[180,180,180],R:[181,180,180]}},
+{id:'kobylka',n:'Kobylka',ph:3,e:3,a:'zada stred',x:'b',d:'Vleže na břiše zvedni hrudník, paže i nohy. Krk drž v prodloužení páteře.',f:{t:14,c:-5,h:28,A:[186,184],B:[190,186],L:[171,171,171],R:[174,172,172]}},
+{id:'holub',n:'Holub',ph:3,e:2,s:1,a:'kycle',x:'k',d:'Přední nohu polož pokrčenou před sebe, zadní natáhni. Boky drž rovně, případně je podlož dekou.',f:{t:52,h:75,A:[-94,-86],B:[-92,-80],L:[2,198],R:[184,183,180]}},
+{id:'motylek',n:'Motýlek',ph:3,e:1,a:'kycle',d:'Spoj chodidla k sobě a nech kolena klesat do stran. Netlač na ně, stačí jejich váha.',f:{fr:1,t:90,h:90,A:[-60,-125],B:[-120,-55],L:[-4,184],R:[184,-4]}},
+{id:'sedpred',n:'Předklon vsedě',ph:3,e:1,a:'nohy zada',x:'b',d:'Nohy natažené nebo mírně pokrčené. Předkloň se z kyčlí a ruce nech tam, kam pohodlně dosáhnou.',f:{t:30,c:6,h:12,A:[-28,-12],B:[-22,-14],L:[0,0,80],R:[1,0,80]}},
+{id:'zkrut',n:'Zkrut vsedě',ph:3,e:1,s:1,a:'zada kycle',d:'Jedno koleno pokrč a obejmi ho. S nádechem se vytáhni, s výdechem se otoč za pokrčenou nohou.',f:{t:96,h:96,A:[-42,25],B:[-115,-100],L:[0,0,80],R:[62,-80,0]}},
+{id:'lodka',n:'Loďka',ph:3,e:3,a:'stred',x:'b',d:'Balancuj na sedacích kostech, záda rovná, hrudník vzhůru. Kolena můžeš nechat pokrčená.',f:{t:122,h:112,A:[-12,2],B:[-18,0],L:[40,40,50],R:[43,41,50]}},
+{id:'most',n:'Most',ph:3,e:2,a:'zada nohy stred',d:'Vleže na zádech pokrč kolena, zatlač do chodidel a zvedni boky. Hlavou nehýbej do stran.',f:{t:205,h:180,A:[2,0],B:[4,-2],L:[21,-90,0],R:[24,-93,0]}},
+{id:'ctyrka',n:'Čtyřka vleže',ph:3,e:1,s:1,a:'kycle zada',d:'Kotník polož přes druhé koleno a stehno si přitáhni k hrudníku. Ramena nech na zemi.',f:{t:180,h:180,A:[18,30],B:[16,28],L:[85,5,60],R:[140,20,70]}},
+{id:'kolena',n:'Kolena k hrudi',ph:3,e:1,a:'zada',d:'Vleže si obejmi kolena a přitáhni je k sobě. Můžeš se jemně kolébat ze strany na stranu.',f:{t:180,h:180,A:[35,55],B:[33,52],L:[124,8,40],R:[118,6,40]}},
+{id:'zkrutlez',n:'Zkrut vleže',ph:3,e:1,s:1,a:'zada kycle ramena',d:'Rozpaž a nech pokrčená kolena klesnout na jednu stranu. Obě ramena drž na zemi.',f:{fr:1,top:1,t:180,h:180,A:[92,90],B:[-92,-90],L:[66,-8,-10],R:[54,-14,-10]}},
+{id:'zed',n:'Nohy na zeď',ph:3,e:1,a:'nohy krk zada',d:'Lehni si na záda a opři natažené nohy o zeď. Paže nech volně podél těla.',f:{wall:1,t:180,h:180,A:[2,6],B:[0,4],L:[88,88,150],R:[90,88,150]}},
+// ph 5: stabilizace
+{id:'brada',n:'Zasunutí brady',ph:5,e:1,a:'krk',d:'Sedni si rovně a zasuň bradu vodorovně dozadu, jako při dvojité bradě. Pět vteřin drž, povol a opakuj.',f:{t:90,h:91,kx:-3,A:[-72,-40],B:[-66,-44],L:[-13,182,180],R:[-11,184,180]}},
+{id:'trimes',n:'Tříměsíční poloha',ph:5,e:1,a:'stred zada',d:'Vleže zvedni nohy, kolena nad kyčle a lýtka vodorovně. Dýchej do břicha i do boků a bedra nech v klidu na zemi.',f:{t:180,h:180,A:[78,84],B:[84,88],L:[90,0,60],R:[86,2,60]}},
+{id:'brouk',n:'Mrtvý brouk',ph:5,e:2,a:'stred zada',d:'Vleže pomalu natahuj protilehlou ruku a nohu, pak strany vystřídej. Bedra se nesmí odlepit od země.',f:{t:180,h:180,A:[86,90],B:[168,174],L:[90,0,60],R:[22,10,60]}},
+{id:'ptak',n:'Opora s protilehlou rukou a nohou',ph:5,e:1,s:1,a:'stred zada ramena',x:'kw',d:'Z kleku na čtyřech natáhni ruku dopředu a opačnou nohu dozadu. Pánev drž rovně, jako by na ní stála sklenice vody.',f:{t:7,h:5,A:[6,6],B:[-88,-90],L:[-90,180,180],R:[175,175,190]}},
+{id:'medved',n:'Medvěd',ph:5,e:3,a:'stred ramena',x:'kw',d:'Z kleku na čtyřech zvedni kolena pár centimetrů nad zem. Záda drž rovná a plynule dýchej.',f:{t:0,h:0,A:[-90,-90],B:[-86,-92],L:[-76,184,-65],R:[-72,184,-65]}},
+{id:'predl',n:'Prkno na předloktích',ph:5,e:2,a:'stred ramena',d:'Lokty pod rameny, tělo v jedné přímce. Podsaď pánev a zpevni břicho. Když se prohýbají bedra, polož kolena.',f:{t:7,h:4,A:[-90,0],B:[-86,0],L:[187,187,-70],R:[188,187,-70]}},
+{id:'bok1',n:'Boční opora s pokrčenými koleny',ph:5,e:1,s:1,a:'stred ramena kycle',d:'Opři se o předloktí a bok spodního kolena. Zvedni boky, ať jsou ramena, pánev a kolena v jedné přímce.',f:{fr:1,t:19,h:17,A:[-90,0],B:[88,90],L:[194,181],R:[196,184]}},
+{id:'bok2',n:'Boční opora',ph:5,e:3,s:1,a:'stred ramena kycle',d:'Opři se o předloktí a hranu chodidla. Tělo drž v dlouhé přímce a rameno odtlačuj od země.',f:{fr:1,t:16,h:14,A:[-90,0],B:[88,90],L:[190,190],R:[191,191]}},
+{id:'unoz',n:'Zvedání nohy vleže na boku',ph:5,e:1,s:1,a:'kycle nohy',d:'Lehni si na bok a pomalu zvedej a pokládej horní nohu. Špička míří dopředu, pánev se nepřetáčí.',f:{fr:1,t:176,h:168,A:[25,-35],B:[186,176],L:[27,27,40],R:[0,0,40]}},
+{id:'wko',n:'Lopatky vleže na břiše',ph:5,e:1,a:'ramena zada krk',d:'Vleže na břiše pokrč paže do tvaru W a zvedni je nad zem. Lopatky táhni k sobě a dolů, čelo míří k podložce.',f:{t:8,c:-2,h:6,A:[165,32],B:[170,38],L:[180,180,180],R:[181,180,180]}},
+{id:'most1',n:'Most na jedné noze',ph:5,e:3,s:1,a:'kycle stred nohy',d:'V mostu natáhni jednu nohu do úrovně druhého kolena. Pánev drž rovně, nesmí na jedné straně klesat.',f:{t:205,h:180,A:[2,0],B:[4,-2],L:[21,-90,0],R:[21,21,70]}},
+{id:'jedna',n:'Stoj na jedné noze',ph:5,e:1,s:1,a:'nohy kycle stred',d:'Opři se o patu, palec a malík. Druhé koleno zvedni a pánev drž rovně. V blízkosti měj zeď.',f:{t:90,h:90,A:[-125,-20],B:[-120,-24],L:[-90,-90,0],R:[-18,-98,-10]}},
+{id:'odpoc',n:'Závěrečné uvolnění',ph:4,e:1,a:'',d:'Lehni si na záda, nohy od sebe, dlaně vzhůru. Zavři oči a nech dech plynout.',f:{t:180,h:180,A:[2,6],B:[0,4],L:[0,0,60],R:[1,0,70]}}
+];
+const by=Object.fromEntries(P.map(p=>[p.id,p]));
+// výchozí polohy, ze kterých se do pozice přechází
+const ST={
+ sts:{t:90,h:90,A:[-92,-84],B:[-96,-88],L:[-88,-92,0],R:[-92,-90,0]},
+ a4:{t:7,h:5,A:[-90,-90],B:[-86,-90],L:[-90,180,180],R:[-86,180,180]},
+ prn:{t:0,h:0,A:[165,-35],B:[170,-30],L:[180,180,180],R:[181,180,180]},
+ prb:{t:0,h:0,A:[180,180],B:[181,181],L:[180,180,180],R:[181,180,180]},
+ sup:{t:180,h:180,A:[2,6],B:[0,4],L:[62,-62,0],R:[59,-60,0]},
+ dan:{t:90,h:90,A:[-97,-82],B:[-102,-86],L:[0,0,80],R:[1,0,80]},
+ sed:by.sed.f,hora:by.hora.f};
+// id: [výchozí poloha, pevný bod, kde to ucítíš, šipky [bod, úhel], opakovaný pohyb]
+const EX={
+sed:['','H','klidný dech v břiše a bocích',[['K',90]]],
+krk:['sed','H','boční strana krku',[['K',20],['SB',-120]]],
+uklon:['sed','H','celý bok od pánve po podpaží',[['hB',40],['LB',-90]]],
+kocka:['a4','L1','záda po celé délce',[['m',90]],{c:-9,h:42}],
+jehla:['a4','L1','mezi lopatkami a zadní strana ramene',[['hA',180],['hB',0]]],
+stene:['a4','L1','podpaží, ramena a hrudník',[['hA',0],['m',-90]]],
+dite:['a4','L1','bedra, boky a ramena',[['H',180],['hA',0]]],
+hora:['','H','pevné nohy a dlouhá páteř',[['K',90]]],
+vzpaz:['hora','H','boky trupu a ramena',[['hA',90]]],
+pulmesic:['hora','L2','bok od pánve po lokty',[['hB',35],['H',180]]],
+predklon:['sts','L2','zadní strana stehen',[['H',90],['K',-90]]],
+pul:['sts','L2','zadní strana stehen a záda',[['K',0],['H',180]]],
+zidle:['sts','L2','přední strana stehen a hýždě',[['H',200],['hA',65]]],
+pes:['a4','A2','zadní strana stehen, lýtka a ramena',[['H',100],['L2',-90]]],
+prkno:['a4','A2','břicho a ramena',[['K',15],['L2',200]]],
+vypad:['a4','L2','přední strana kyčle zadní nohy',[['H',-45]]],
+jester:['a4','L2','vnitřní stehno a kyčle',[['H',-60],['K',20]]],
+b1:['sts','H','stehno přední nohy a kyčel zadní',[['hA',90],['R2',215]]],
+b2:['hora','H','stehna a vnitřní strana kyčlí',[['hA',0],['hB',180]]],
+uhel:['hora','H','celý bok a vnitřní stehno',[['hB',35],['R2',214]]],
+troj:['hora','H','vnitřní stehna a bok',[['hB',90],['K',0]]],
+bohyne:['hora','H','vnitřní stehna a hýždě',[['H',-90],['L1',0],['R1',180]]],
+siroky:['','H','zadní a vnitřní strana stehen',[['H',90]]],
+strom:['hora','L2','kotník a hýždě stojné nohy',[['hA',90],['R1',200]]],
+b3:['sts','L2','hýždě a zadní stehno stojné nohy',[['hA',5],['R2',177]]],
+drep:['sts','L2','kyčle, třísla a kotníky',[['H',-100],['K',85]]],
+sfinga:['prn','H','lehký tlak a teplo v zádech',[['K',60],['L2',180]]],
+kobra:['prn','H','svaly podél páteře a hrudník',[['K',65]]],
+kobylka:['prb','H','záda, hýždě a zadní stehna',[['K',40],['L2',150]]],
+holub:['a4','H','hýždě přední nohy a kyčel zadní',[['H',-90],['K',80]]],
+motylek:['sed','H','vnitřní stehna a třísla',[['L1',-60],['R1',240]]],
+sedpred:['dan','H','zadní strana stehen a záda',[['hA',-5]]],
+zkrut:['dan','H','střed zad a bok pokrčené nohy',[['K',95]]],
+lodka:['dan','H','břicho a přední strana kyčlí',[['K',95],['L2',40]]],
+most:['sup','S','hýždě a zadní stehna',[['H',90]]],
+ctyrka:['sup','H','hýždě a vnější kyčel',[['L1',125]]],
+kolena:['sup','H','uvolněná bedra',[['L1',150]],{t:176,h:176,L:[130,14,40],R:[124,12,40]}],
+zkrutlez:['','H','bok, hrudník a střed zad',[['L1',-20],['hB',-90]]],
+zed:['','H','lehkost v nohou a zádech',[]],
+odpoc:['','H','celé tělo těžké a uvolněné',[]],
+brada:['','H','hluboké svaly na přední straně krku',[['K',180]],{kx:5,h:87}],
+trimes:['sup','H','břicho kolem dokola pod žebry',[['H',-90]]],
+brouk:['sup','H','hluboké břicho, ne bedra',[['H',-90]],{A:[168,174],B:[86,90],L:[22,10,60],R:[90,0,60]}],
+ptak:['a4','L1','břicho, záda a hýždě',[['hA',5],['R2',176]]],
+medved:['a4','A2','břicho, ramena a stehna',[['m',90]]],
+predl:['a4','A2','břicho a hýždě',[['K',5],['L2',187]]],
+bok1:[{t:29,h:25,L:[180,181],R:[181,184]},'A1','bok u země a rameno',[['H',90]]],
+bok2:[{t:29,h:25,L:[180,180],R:[181,182]},'A1','bok u země a rameno',[['H',90]]],
+unoz:['','H','vnější strana kyčle',[['L2',95]],{L:[4,4,20]}],
+wko:[{t:1,h:0,A:[178,14],B:[180,18]},'H','mezi lopatkami',[['hA',90],['S',180]],{t:2,h:0,A:[172,14],B:[176,18]}],
+most1:['sup','S','hýždě stojné nohy',[['H',90],['R2',21]]],
+jedna:['sts','L2','chodidlo, kotník a hýždě',[['R1',60],['K',90]]]};
+P.forEach(p=>{const[a,k,w,ar,g]=EX[p.id];p.s0=a?(typeof a==='string'?ST[a]:{...p.f,...a}):null;p.k=k;p.w=w;p.ar=ar;p.g=g?{...p.f,...g}:null});
+const rad=a=>a*Math.PI/180,go=(q,a,l)=>[q[0]+l*Math.cos(rad(a)),q[1]+l*Math.sin(rad(a))];
+const ang=(a,b,t)=>a+((((b-a)%360)+540)%360-180)*t;
+// Přechod mezi polohami: každý kloub se hýbe ve svém anatomickém rozsahu (úhly vůči sousední části těla), nikdy "kratší cestou" skrz tělo.
+const nr=x=>((x%360)+540)%360-180;
+// úhel v rameni nebo kyčli: 0 = končetina podél trupu dolů, 90 = před tělo, 180 = nad hlavu; záporný = za tělo
+const flex=(x,t,m)=>{if(m){x=180-x;t=180-t}let p=(((x-t+180)%360)+360)%360;return p>270?p-360:p},unflex=(p,t,m)=>m?180-((180-t)+p-180):t+p-180;
+function mix(a,b,t){const o={...b},lerp=(x,y)=>x+(y-x)*t;let d=nr(b.t-a.t);if(Math.abs(d)>165&&!b.fr&&d>0)d-=360;o.t=a.t+d*t;o.h=o.t+lerp(nr(a.h-a.t),nr(b.h-b.t));
+ o.kx=lerp(a.kx||0,b.kx||0);o.c=lerp(a.c||0,b.c||0);
+ for(const k of['A','B','L','R']){const u=a[k],v=b[k],m=!!b.fr&&(k==='B'||k==='R'),p=unflex(lerp(flex(u[0],a.t,m),flex(v[0],b.t,m)),o.t,m),q=p+lerp(nr(u[1]-u[0]),nr(v[1]-v[0]));o[k]=[p,q];
+  if(k>'C')o[k].push(q+lerp(nr((u[2]??u[1])-u[1]),nr((v[2]??v[1])-v[1])))}return o}
+function geo(f){const H=[0,0],S=go(H,f.t,50*(f.tl||1)),K=go([S[0]+(f.kx||0),S[1]],f.h,18),w=f.fr?9:0,v=f.fr?5:0,G={H,S,K,m:go([S[0]/2,S[1]/2],f.t+90,f.c||0),SA:go(S,f.t-90,w),SB:go(S,f.t+90,w),LA:go(H,f.t-90,v),LB:go(H,f.t+90,v)};
+ if(f.t<-80&&f.fr){[G.LA,G.LB]=[G.LB,G.LA]}
+ for(const[k,a]of[['A',f.A],['B',f.B]]){G[k+1]=go(G['S'+k],a[0],22);G['h'+k]=G[k+2]=go(G[k+1],a[1],20)}
+ for(const[k,a,o]of[['L',f.L,G.LA],['R',f.R,G.LB]]){G[k+1]=go(o,a[0],36);G[k+2]=go(G[k+1],a[1],34);G[k+3]=go(G[k+2],a[2]??a[1],10)}
+ G.lo=Math.min(-7,S[1]-7,K[1]-10,...['A1','A2','B1','B2','L1','L2','R1','R2'].map(k=>G[k][1]-4.5),...['L','R'].map(k=>f.fr&&Math.sin(rad(f[k][1]))<-.75?0:G[k+3][1]-2.5));return G}
+// výřez obrazu společný pro celý pohyb
+function frame(p,fs,arr){const E=geo(p.f)[p.k];let a=1e9,b=-1e9,h=0;for(const f of fs){const G=geo(f),d=E[0]-G[p.k][0];for(const k in G)if(k!=='lo'){a=Math.min(a,G[k][0]+d-9);b=Math.max(b,G[k][0]+d+9);h=Math.max(h,G[k][1]-G.lo+(k==='K'?16:8))}
+  if(arr&&f===p.f)for(const[j,g]of p.ar){const q=go(G[j],g,j==='K'?34:33);a=Math.min(a,q[0]+d-4);b=Math.max(b,q[0]+d+4);h=Math.max(h,q[1]-G.lo+4)}}
+ const W=Math.max(130,b-a+34,(h+26)*1.25);return{x:(a+b)/2-W/2,W,hh:W*.8,h,E:E[0]}}
+const nf=n=>n.toFixed(1);
+function paint(p,f,F,arrows){const G=geo(f),dx=F.E-G[p.k][0],up=f.top?(F.hh-F.h)/2-10:0,T=q=>[q[0]+dx,-(q[1]-G.lo)-up],P2=q=>T(q).map(nf).join(' ');
+ const dn=a=>-Math.sin(rad(a)),at=(k,x)=>{x*=k.length-1;const i=Math.min(k.length-2,Math.floor(x));x-=i;const g=j=>k[Math.max(0,Math.min(k.length-1,j))],p=g(i-1),q=g(i),u=g(i+1),v=g(i+2);return q+.5*x*(u-p+x*(2*p-5*q+4*u-v+x*(3*(q-u)+v-p)))};
+ const pa=(d,c,x='')=>`<path d="${d}" fill="var(--${c})"${x}/>`,rim=d=>`<path d="${d}" fill="none" stroke="var(--rim)" stroke-width="2" stroke-linejoin="round"/>`;
+ // plynulý tvar kolem osy: body [bod, směr, šířka vlevo, šířka vpravo]
+ const tube=(c,i=0,j=c.length)=>{const q=c.slice(i,j);return'M'+[...q.map(([p,a,l])=>go(p,a+90,l)),...q.map(([p,a,,r])=>go(p,a-90,r)).reverse()].map(P2).join('L')+'Z'};
+ const shade=(c,i=0,j=c.length)=>{const q=c.slice(i,j),side=(sg,w)=>{const o=q.map(([p,a,l,r])=>go(p,a+sg*90,w?r:l)),n=q.map(([p,a,l,r],i)=>go(p,a+sg*90,(w?r:l)*(1-.7*Math.max(0,dn(a+sg*90))*Math.min(1,i/7,(q.length-1-i)/5))));return'M'+[...o,...n.reverse()].map(P2).join('L')+'Z'};return side(1,0)+side(-1,1)};
+ const dark=d=>pa(d,'sh');
+ const axis=(A0,J,C0,ws,cut,wb)=>{const ds=(p,q)=>Math.hypot(q[0]-p[0],q[1]-p[1]),to=(p,q,l)=>{const d=ds(p,q)||1;return[p[0]+(q[0]-p[0])*l/d,p[1]+(q[1]-p[1])*l/d]},a=to(J,A0,cut),b=to(J,C0,cut),o=[];
+  for(let i=0;i<10;i++)o.push(to(A0,a,ds(A0,a)*i/10));for(let i=0;i<=16;i++){const t=i/16,u=1-t;o.push([u*u*a[0]+2*u*t*J[0]+t*t*b[0],u*u*a[1]+2*u*t*J[1]+t*t*b[1]])}for(let i=1;i<=10;i++)o.push(to(b,C0,ds(b,C0)*i/10));
+  const N=28,D=[0];for(let i=1;i<o.length;i++)D.push(D[i-1]+ds(o[i-1],o[i]));const e=[];for(let i=0,j=0;i<=N;i++){const x=D[D.length-1]*i/N;while(j<D.length-2&&D[j+1]<x)j++;const t=(x-D[j])/((D[j+1]-D[j])||1);e.push([o[j][0]+(o[j+1][0]-o[j][0])*t,o[j][1]+(o[j+1][1]-o[j][1])*t])}
+  return e.map((p,i)=>{const q=e[Math.max(0,i-1)],r=e[Math.min(N,i+1)],w=at(ws,i/N);return[p,Math.atan2(r[1]-q[1],r[0]-q[0])*180/Math.PI,w,wb?at(wb,i/N):w]})};
+ const dot=(p,r,c)=>{const q=T(p);return`<circle cx="${nf(q[0])}" cy="${nf(q[1])}" r="${r}" fill="var(--${c})"/>`};
+ // místní tvar: osa x ve směru a, osa y ve směru n
+ const put=(p,a,n,h)=>{const q=T(p),c=v=>nf(v*100)/100;return`<g transform="matrix(${[Math.cos(rad(a)),-Math.sin(rad(a)),Math.cos(rad(n)),-Math.sin(rad(n))].map(v=>v.toFixed(3)).join(' ')} ${nf(q[0])} ${nf(q[1])})">${h}</g>`};
+ const arm=(k,a,far)=>{const e=G[k+1],h=G[k+2],o=G['S'+k],flat=h[1]-G.lo<8&&Math.sin(rad(a[1]))<-.5&&!f.top,hd=flat?(f.fr&&k==='B'?180:0):a[1],c=axis(o,e,h,[4.9,4.7,4.2,3.7,3.6,3.7,3.1,2.4],9),d=tube(c),col=far?'skin2':'skin';
+  const hand=`<path d="M-1.5-2.3C1.5-3 4.5-3 7-2.1C9.5-1.3 11.6-.4 11.4.5C11.2 1.5 9 1.5 7.2 1.8C4.5 2.5 1.5 2.6-1.5 2.3Z" fill="var(--${col})"/><path d="M1-1.8C2.6-4.4 5-5.2 5.8-4.5C6.3-3.7 4.8-2.6 4.4-1.2Z" fill="var(--${col})"/><path d="M6.6-.7L10.4-.1M6.6.6L9.8.8" stroke="var(--sh)" stroke-width=".6" fill="none" stroke-linecap="round"/>`;
+  return rim(tube(c,4))+dot(o,4.9,col)+put(h,hd,flat?-90:hd+(Math.cos(rad(hd))>=0?-90:90),hand)+pa(d,col)+dark(shade(c))};
+ const leg=(k,o,far)=>{const n=G[k+1],h=G[k+2],q=f[k],side=!f.fr&&!f.top,c=side?axis(o,n,h,[8.7,9.3,8.7,7.6,6.9,6.5,5.2,4.6,3.9,3.2],13,[9.6,9,7.8,6.5,5.2,6,7.6,6.3,4.3,3.2]):axis(o,n,h,[8.9,8.7,8,7,6.1,5.8,6,5.5,4.2,3.2],13),d=tube(c),fa=q[2]??q[1],df=((fa-q[1])%360+540)%360-180,pt=Math.abs(df)<35,sk=far?'skin2':'skin',lc=far?'leg2':'leg',m=c[14][0],fold=Math.abs(((q[1]-q[0])%360+540)%360-180);
+  const foot=f.fr&&Math.sin(rad(q[1]))<-.75&&Math.sin(rad(fa))<-.3?`<path d="M-3.1-3C-3.6 0-5.6 2.6-5 4.1C-4.4 4.9 4.4 4.9 5 4.1C5.6 2.6 3.6 0 3.1-3Z" fill="var(--${sk})"/>`:pt?`<path d="M-2-3.1C4-3.2 9-2.6 13.5-.6C14.6.2 14 1.4 12.4 1.6C8 2.6 3 3.4-2 3.1Z" fill="var(--${sk})"/>`:`<path d="M-2.8-3C-5.4-.5-5.8 3.6-3.4 4.5C0 4.9 2.5 3.7 5 4C8 4.5 10.5 4.7 12.4 4.5C14.4 4.2 14.2 2 12 1.3C8.6.4 5.8-1 3.2-3.4Z" fill="var(--${sk})"/><path d="M10.6 2.2l.9 1.9M12.3 2.5l.4 1.5" stroke="var(--sh)" stroke-width=".6" stroke-linecap="round"/>`;
+  return rim(tube(c,5))+dot(o,8.9,lc)+put(h,f.fr&&Math.sin(rad(q[1]))<-.75&&Math.sin(rad(fa))<-.3?0:fa,f.fr&&Math.sin(rad(q[1]))<-.75&&Math.sin(rad(fa))<-.3?-90:pt?90:fa+(df>0?-90:90),foot)+pa(tube(c,23),sk)+pa(tube(c,0,27),lc)+(fold>125?dot(m,5.8,lc):'')+dark(shade(c))+pa(tube(c,24,27),'cuff')};
+ const M=[G.S[0]/2+2*Math.cos(rad(f.t+90))*(f.c||0),G.S[1]/2+2*Math.sin(rad(f.t+90))*(f.c||0)],wl=f.fr?[9.8,9.6,8.4,7.6,7.7,8.8,10.2,11.6,12.4,10,5]:[10.6,10,8.2,6.6,6.2,6.5,7.1,7.6,7.5,6.2,4.2],wr=f.fr?wl:[7.2,7.4,7,6.6,6.7,7.6,9,9.3,7.9,6,4.2],body=[];
+ for(let i=0;i<=20;i++){const t=i/20,tx=2*(1-2*t)*M[0]+2*t*G.S[0],ty=2*(1-2*t)*M[1]+2*t*G.S[1];body.push([[2*t*(1-t)*M[0]+t*t*G.S[0],2*t*(1-t)*M[1]+t*t*G.S[1]],Math.atan2(ty,tx)*180/Math.PI,at(wl,t),at(wr,t)])}
+ const up1=body[20][1],k=T(G.K),nk=axis(go(G.S,up1,-3),[(G.S[0]+G.K[0])/2,(G.S[1]+G.K[1])/2],G.K,[5,4,3.6,3.7],4);
+ const scoop=f.fr?put(go(G.S,up1,1),up1,up1+90,`<ellipse rx="7.5" ry="${f.bk?4:5.4}" fill="var(--skin)"/>`):put(go(G.S,up1,1),up1,up1+90,'<ellipse rx="4.6" ry="5" fill="var(--skin)"/>');
+ const trunk=pa(tube(body),'skin')+pa(tube(body,3,19),'top')+scoop+pa(tube(body,0,6),'leg')+dot(G.H,f.fr?7.5:8,'leg')+pa(tube(body,5,7),'cuff')+dark(shade(body));
+ const ln=(d,c='hair',w=1)=>`<path d="${d}" fill="none" stroke="var(--${c})" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"/>`;
+ const bun=(x,y)=>`<circle cx="${x}" cy="${y}" r="5" fill="var(--hair)"/>`+ln(`M${x-2.6} ${y-1.6}q2.4-2.4 4.8-.6`,'shine',1);
+ const head=`<g transform="translate(${nf(k[0])} ${nf(k[1])}) rotate(${nf(90-f.h)})">`+(f.bk?bun(0,-12)+'<ellipse rx="8.6" ry="10" fill="var(--hair)"/>'+ln('M-4-6q4-3 8 0M-5-2q5-3 10 0','shine',.9)
+  :f.fr?bun(0,-13)+`<ellipse cy="-2" rx="9" ry="9" fill="var(--hair)"/><ellipse cx="-7.8" cy=".6" rx="1.5" ry="2.3" fill="var(--skin2)"/><ellipse cx="7.8" cy=".6" rx="1.5" ry="2.3" fill="var(--skin2)"/><path d="M-7.6-2C-7.7 4.6-3.8 9.8 0 9.8C3.8 9.8 7.7 4.6 7.6-2C6.6-8-6.6-8-7.6-2Z" fill="var(--skin)"/><path d="M-8.6 0C-10-13 10-13 8.6 0C7.6-3 5-6.2.8-7.4C-3.4-6.4-7.2-3.6-8.6 0Z" fill="var(--hair)"/><circle cx="-4.6" cy="3.6" r="1.7" fill="var(--blush)"/><circle cx="4.6" cy="3.6" r="1.7" fill="var(--blush)"/>`+ln('M-5.2.6q1.6 1.5 3.2 0M2 .6q1.6 1.5 3.2 0')+ln('M-5.4-2.3q1.6-1 3-.4M2.4-2.7q1.6-.6 3 .4','hair',.8)+ln('M-.5 3.1q.6.5 1.2 0','skin2',.9)+ln('M-2.1 5.9q2.1 1.7 4.2 0','lip',1.3)+ln('M-5-7.6q3-2.6 6.4-2.2','shine',1)
+  :bun(-10.4,-7.4)+'<path d="M-4-7C-1-10.4 6-10 7.3-5.6C7.7-4.2 7.2-3.2 7.5-2.3L9.5.9C9.8 1.7 9 2.1 8.1 2.2L8.5 3.5L7.9 4.4L8.1 5.6C8 8 6.2 9.3 3.8 8.9C1 8.4-1 7.2-2.5 5.6C-6 2-7-4-4-7Z" fill="var(--skin)"/><path d="M7-6.7C4.4-12.6-7-13-9.6-5C-11 1-8.6 5.8-4.8 7C-3.6 5-3.4 3-2.6.4C-1.4-3 2-5.6 7-6.7Z" fill="var(--hair)"/><ellipse cx="-1.3" cy="1.4" rx="1.5" ry="2.2" fill="var(--skin2)"/><circle cx="4.4" cy="3.7" r="1.7" fill="var(--blush)"/>'+ln('M3.9-.5q1.5 1.2 2.7.1')+ln('M3.8-3.2q1.5-1.1 2.8-.4','hair',.8)+ln('M8.1 4.4q-1.2.6-2.2.1','lip',1.2)+ln('M-6.8-6.6q3.6-4 8.4-3','shine',1))+'</g>';
+ const neck=pa(tube(nk),'skin')+dark(shade(nk));
+ let ar='';if(arrows)for(const[j,a]of p.ar){const q=G[j],o=j==='K'?17:j==='m'?16:j==='H'?15:12;let u=T(go(q,a,o)),v=T(go(q,a,o+17));const A=Math.max(u[1],v[1])+4;if(A>6&&!f.top){u=[u[0],u[1]-(A-6)];v=[v[0],v[1]-(A-6)]}const t=Math.atan2(v[1]-u[1],v[0]-u[0]),z=d=>nf(v[0]-7*Math.cos(t+d))+' '+nf(v[1]-7*Math.sin(t+d)),d=`M${u.map(nf).join(' ')}L${v.map(nf).join(' ')}M${z(.6)}L${v.map(nf).join(' ')}L${z(-.6)}`;ar+=`<path d="${d}" fill="none" stroke="var(--halo)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/><path d="${d}" fill="none" stroke="var(--arr)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>`}
+ const x=F.x+6,w=F.W-12;
+ const xs=['H','S','K','L1','L2','R1','R2','A2','B2'].filter(j=>G[j][1]-G.lo<45).map(j=>T(G[j])[0]),s0=Math.min(...xs)-6,s1=Math.max(...xs)+6;
+ return(f.top?`<rect x="${nf(x)}" y="${nf(T([0,0])[1]-34)}" width="${nf(w)}" height="68" rx="5" fill="var(--floor)"/>`:`<rect x="${nf(x)}" y="0" width="${nf(w)}" height="6" rx="3" fill="var(--floor)"/><ellipse cx="${nf((s0+s1)/2)}" cy="1.6" rx="${nf((s1-s0)/2)}" ry="1.6" fill="var(--sh)"/>`)+(f.wall?`<rect x="${nf(T(G.H)[0]+10)}" y="${nf(-F.h-6)}" width="6" height="${nf(F.h+7)}" rx="3" fill="var(--floor)"/>`:'')+
+ arm('B',f.B,!f.fr)+leg('R',G.LB,!f.fr)+(f.bk?'':neck+head)+trunk+leg('L',G.LA)+arm('A',f.A)+(f.bk?head:'')+ar}
+const wrap=(p,F,flip,inner)=>`<svg class="f" viewBox="${nf(F.x)} ${nf(10-F.hh)} ${nf(F.W)} ${nf(F.hh)}" role="img" aria-label="${p.n}"><g${flip?` transform="translate(${nf(2*F.x+F.W)} 0) scale(-1 1)"`:''}>${inner}</g></svg>`;
+const fig=(p,flip,arrows)=>{const F=frame(p,[p.f],arrows);return wrap(p,F,flip,paint(p,p.f,F,arrows))};
+const calm=matchMedia('(prefers-reduced-motion:reduce)');
+// přehraje přechod do pozice, u pohyblivých cviků pak pohyb opakuje; vrací funkci na zastavení
+function move(el,p,flip,alive,endless){const fs=[p.f];if(p.s0)for(let i=0;i<5;i++)fs.push(mix(p.s0,p.f,i/5));if(p.g)fs.push(p.g,mix(p.f,p.g,.5));
+ const F=frame(p,fs,1);el.innerHTML=wrap(p,F,flip,paint(p,p.f,F,1));if(calm.matches)return()=>{};
+ const g=el.querySelector('g'),es=t=>t<=0?0:t>=1?1:t*t*(3-2*t),IN=p.s0?3.6:0;let t=0,last=performance.now(),on=true,acc=0;
+ const loop=n=>{if(!on||!el.isConnected)return;requestAnimationFrame(loop);const d=Math.min(.1,(n-last)/1000);last=n;if(!alive())return;t+=d;acc+=d;if(acc<.03)return;acc=0;
+  let f=p.f,ar=1;const u=t-IN;if(u<0){f=mix(p.s0,p.f,es((t-.7)/2.6));ar=0}else if(p.g){const T=eve()?10:7;f=mix(p.f,p.g,(1-Math.cos(2*Math.PI*u/T))/2)}else f={...p.f,c:(p.f.c||0)+.7*Math.sin(2*Math.PI*u/7)};
+  if(!endless&&u>(p.g?14:2)){f=p.f;on=false}
+  g.innerHTML=paint(p,f,F,ar)};requestAnimationFrame(loop);return()=>{on=false}}
+const store={get(k,d){try{return JSON.parse(localStorage.getItem('joga.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('joga.'+k,JSON.stringify(v))}catch{}}};
+const AR={zada:'Záda',kycle:'Kyčle',ramena:'Ramena',krk:'Krk',nohy:'Nohy',stred:'Střed těla'},SV={k:'Kolena',w:'Zápěstí',b:'Bedra'};
+const Q=[['k','Co kompenzuješ',{sezeni:'Sezení',beh:'Běh',kolo:'Kolo',jedno:'Jednostranná zátěž'}],['t','Kolik máš času',{5:'5 min',10:'10 min',15:'15 min',20:'20 min',30:'30 min',45:'45 min'}],['e','Kolik máš energie',{1:'Málo',2:'Normálně',3:'Hodně'}],['a','Co chceš protáhnout',AR,1],['x','Co dnes šetřit',SV,1]];
+const MD={vecer:'Před spaním',rano:'Ráno',den:'Přes den',stab:'Stabilizace'},KO={sezeni:['Sezení','kycle zada ramena krk'],beh:['Běh','kycle nohy stred'],kolo:['Kolo','kycle zada krk'],jedno:['Jednostranná zátěž','zada ramena stred']},hr=new Date().getHours();
+let o={k:'sezeni',t:15,e:2,a:['zada'],x:[],...store.get('opt',{}),m:hr>=19||hr<4?'vecer':hr<10?'rano':'den'},plan=[],undo=[];
+const PREP=7,sides=p=>p.s?2:1,len=s=>sides(by[s.id])*(s.h+PREP),total=()=>plan.reduce((a,s)=>a+len(s),0);
+const eve=()=>o.m==='vecer',sta=()=>o.m==='stab',areas=()=>sta()?(KO[o.k]||KO.sezeni)[1].split(' '):o.a,ok=p=>(eve()?p.e===1&&p.ph!==2&&p.ph!==5&&p.id!=='sfinga':p.e<=o.e)&&!o.x.some(c=>(p.x||'').includes(c));
+const score=p=>1+3*areas().filter(a=>p.a.includes(a)).length+Math.random()*2.5;
+function make(){
+ const T=o.t*60,base=eve()?75:{1:55,2:38,3:30}[o.e],end=Math.round(eve()?Math.min(480,T*.2):Math.min(o.m==='rano'?90:300,Math.max(40,T*.12))),open=Math.round(Math.min(90,Math.max(20,T*.05)));
+ let left=T-end-open-2*PREP;const PH=sta()?[1,5,2,3]:[1,2,3],share=sta()?[.17,.53,.12,.18]:eve()?[.35,0,.65]:o.m==='rano'?[.35,.5,.15]:{1:[.3,.15,.55],2:[.22,.45,.33],3:[.15,.6,.25]}[o.e];let body=[];
+ const take=(ph,bud)=>{const got=[];for(const p of P.filter(p=>p.ph===ph&&ok(p)).sort((a,b)=>b.r-a.r)){const c=sides(p)*(base+PREP);if(c<=bud+base*.4){got.push(p);bud-=c}}return got.sort((a,b)=>P.indexOf(a)-P.indexOf(b)).map(p=>({id:p.id,h:base}))};
+ P.forEach(p=>p.r=score(p));
+ const g=PH.map((ph,i)=>take(ph,left*share[i]));
+ body=g.flat();
+ if(!body.length)body=[{id:o.x.includes('k')?'uklon':'dite',h:base}];
+ const cost=()=>body.reduce((a,s)=>a+len(s),0);
+ if(eve()&&!o.x.length&&o.t>=10&&!body.some(s=>s.id==='zed'))body[body.length-1]={id:'zed',h:base};
+ if(sta()){const c=g[1].reduce((a,s)=>a+len(s),0);for(let i=0;c&&i<3&&cost()+c<=left;i++)body.splice(g[0].length+g[1].length*(i+1),0,...g[1].map(s=>({...s})))}
+ else if(cost()<left*.6&&g[1].length)body=[...g[0],...g[1],...g[1].map(s=>({...s})),...g[2]];
+ const n=body.reduce((a,s)=>a+sides(by[s.id]),0),h=Math.max(15,Math.floor((left-n*PREP)/n));
+ const cap=sta()?{1:30,2:40,3:50}[o.e]:999,big=body.filter(s=>by[s.id].ph!==5),nb=big.reduce((a,s)=>a+sides(by[s.id]),0);
+ body.forEach(s=>s.h=by[s.id].ph===5?Math.min(h,cap):h);if(h>cap&&nb)big.forEach(s=>s.h=Math.max(h,Math.floor((left-n*PREP-(n-nb)*cap)/nb)));
+ plan=[{id:'sed',h:open},...body,{id:'odpoc',h:end}];
+ plan[plan.length-1].h=Math.max(30,plan[plan.length-1].h+T-total())}
+const mm=s=>s<60?s+' s':Math.floor(s/60)+':'+String(Math.round(s%60)).padStart(2,'0')+' min';
+function form(){document.documentElement.dataset.mode=o.m;$('modes').innerHTML=Object.entries(MD).map(([k,t])=>`<button id="m-${k}" data-v="${k}" aria-pressed="${o.m===k}">${t}</button>`).join('');$('form').innerHTML=Q.filter(q=>!(eve()&&q[0]==='e'||q[0]===(sta()?'a':'k'))).map(([k,l,v,m])=>`<fieldset><legend>${l}</legend><div class="ch">${Object.entries(v).map(([i,t])=>`<button id="q-${k}-${i}" data-k="${k}" data-v="${i}" aria-pressed="${m?o[k].includes(i):o[k]==i}">${t}</button>`).join('')}</div></fieldset>`).join('')}
+function draw(){
+ const min=Math.round(total()/60),big=plan.map(s=>by[s.id]).filter(p=>p.ph&&p.ph!==4).sort((a,b)=>(b.r||0)-(a.r||0));
+ $('heroPic').innerHTML=fig(big[0]||by.sed);
+ $('sum').textContent=`${min} min, ${plan.length} pozic${sta()?'. Kompenzace: '+(KO[o.k]||KO.sezeni)[0].toLowerCase()+'.':o.a.length?'. '+o.a.map(a=>AR[a]).join(', ')+'.':''}`;
+ $('ptitle').textContent=eve()?'Uvolnění před spaním':o.m==='rano'?'Ranní sestava':sta()?'Stabilizace a kompenzace':'Sestava přes den';$('undo').hidden=!undo.length;
+ $('list').innerHTML=plan.map((s,i)=>{const p=by[s.id],m=p.ph&&p.ph!==4;return `<li class="st"><div class="pic">${fig(p)}</div><div><h3>${p.n}</h3><small>${p.s?'2 × ':''}${mm(s.h)}</small></div><div>${m?`<button class="tiny" data-sw="${i}" aria-label="Vyměnit ${p.n}">Vyměnit</button><button class="tiny" data-rm="${i}" aria-label="Odebrat ${p.n}">Odebrat</button>`:''}</div></li>`}).join('')}
+const keep=()=>{undo.push(JSON.stringify(plan));if(undo.length>20)undo.shift()};
+$('form').onclick=e=>{const b=e.target.closest('button');if(!b)return;const{k,v}=b.dataset;if(Array.isArray(o[k]))o[k]=o[k].includes(v)?o[k].filter(x=>x!==v):[...o[k],v];else o[k]=k==='k'?v:+v;store.set('opt',o);undo=[];for(const c of $('form').querySelectorAll('button')){const q=o[c.dataset.k];c.setAttribute('aria-pressed',Array.isArray(q)?q.includes(c.dataset.v):q==c.dataset.v)}make();draw()};
+$('modes').onclick=e=>{const v=e.target.dataset.v;if(!v)return;o.m=v;undo=[];endDemo();form();warm();make();draw();$('m-'+v).focus()};
+$('again').onclick=()=>{keep();make();draw()};
+$('undo').onclick=()=>{plan=JSON.parse(undo.pop());draw()};
+$('list').onclick=e=>{const d=e.target.dataset;if(d.rm){keep();plan.splice(+d.rm,1);draw()}
+ if(d.sw){const s=plan[+d.sw],p=by[s.id],used=plan.map(x=>x.id),c=P.filter(q=>q.ph===p.ph&&ok(q)&&!used.includes(q.id)).sort((a,b)=>score(b)-score(a))[0];
+  if(!c){e.target.textContent='Jiná není';return}keep();const secs=len(s);s.id=c.id;s.h=Math.max(15,Math.round(secs/sides(c)-PREP));draw()}};
+// hudba: skládá se přímo v zařízení, žádné nahrávky
+/*M*/function tones(ac,out,kind,night){
+ const rnd=(a,b)=>a+Math.random()*(b-a),hz=n=>440*2**((n-69)/12),live=new Set();
+ const wet=ac.createGain(),rev=ac.createConvolver(),n=Math.floor(ac.sampleRate*3.5),ir=ac.createBuffer(2,n,ac.sampleRate);
+ for(let c=0;c<2;c++){const d=ir.getChannelData(c);let y=0;for(let i=0;i<n;i++){y+=.35*(Math.random()*2-1-y);d[i]=y*(1-i/n)**3}}
+ rev.buffer=ir;wet.gain.value=.55;wet.connect(rev).connect(out);
+ const osc=(f,t,end,g,type)=>{const o=ac.createOscillator();o.type=type||'sine';o.frequency.value=f;o.connect(g);o.start(t);o.stop(end);live.add(o);o.onended=()=>{live.delete(o);o.disconnect();g.disconnect()}};
+ const pad=(m,t,len,v)=>{for(const d of[-4,4]){const g=ac.createGain(),lp=ac.createBiquadFilter();lp.frequency.value=night?1100:1700;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v,t+len*.4);g.gain.linearRampToValueAtTime(0,t+len);g.connect(lp);lp.connect(out);lp.connect(wet);osc(hz(m)*2**(d/1200),t,t+len+.1,g,'triangle')}};
+ const bell=(f,t,v,len,parts)=>parts.forEach(([k,a,l])=>{const g=ac.createGain();g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime(v*a,t+.03+(k===1?.05:0));g.gain.setTargetAtTime(0,t+.1,len*l/5);g.connect(out);g.connect(wet);osc(f*k,t,t+len*l*1.6+.2,g)});
+ const noise=()=>{const L=ac.sampleRate*8,b=ac.createBuffer(2,L,ac.sampleRate);for(let c=0;c<2;c++){const d=b.getChannelData(c);let y=0;for(let i=0;i<L;i++){y=.97*y+.03*(Math.random()*2-1);d[i]=y*5}const x=Math.floor(ac.sampleRate/4);for(let i=0;i<x;i++){const k=i/x;d[i]=d[i]*Math.sqrt(k)+d[L-x+i]*Math.sqrt(1-k)}}
+  const q=ac.createBufferSource();q.buffer=b;q.loop=true;q.loopEnd=(L-Math.floor(ac.sampleRate/4))/ac.sampleRate;live.add(q);return q};
+ let t=ac.currentTime+.05,i=0;const low=night?3:7;
+ const CH=[[48,55,60,64,71],[45,52,60,64,67],[41,53,57,60,64],[43,50,59,62,69]],PE=[72,74,76,79,81,84];
+ if(kind==='more'||kind==='dest'){const q=noise(),lp=ac.createBiquadFilter(),g=ac.createGain();q.connect(lp).connect(g).connect(out);q.start(t);
+  if(kind==='dest'){lp.type='bandpass';lp.frequency.value=night?900:1500;lp.Q.value=.35;g.gain.value=1.1}else{lp.frequency.value=420;g.gain.value=.25}
+  return{sched(to){while(t<to){if(kind==='more'){const w=rnd(8,11)*(night?1.25:1);g.gain.setTargetAtTime(rnd(.6,.85),t,w*.16);g.gain.setTargetAtTime(.16,t+w*.42,w*.2);lp.frequency.setTargetAtTime(night?700:1100,t,w*.17);lp.frequency.setTargetAtTime(300,t+w*.42,w*.18);t+=w}else{const w=rnd(.15,.7);bell(rnd(900,2400),t,.012,.12,[[1,1,1]]);t+=w}}},stop}}
+ function stop(){for(const o of live)try{o.stop()}catch{}live.clear()}
+ return{stop,sched(to){while(t<to){
+  if(kind==='misy'){const f=[132,176,198,148.5][i%4]*(night?1.6:2);bell(f,t,.24,14,[[1,1,1],[1.006,.7,1],[2.71,.35,.6],[2.72,.2,.6],[5.1,.1,.3]]);if(i%2===0)pad(night?51:55,t,22,.07);t+=night?12:9.5}
+  else{const len=night?18:14;CH[i%4].forEach((m,j)=>pad(m+low,t,len*1.45,j?.05:.085));if(!(night&&i%2))for(let k=0,x=rnd(1,3);x<len;k++,x+=rnd(night?5:2.5,night?9:5.5))bell(hz(PE[Math.floor(rnd(0,6))]+low),t+x,night?.035:.05,5,[[1,1,1],[2,.3,.6],[3,.1,.3]]);t+=len}
+  i++}}}}/*M*/
+const MU={klid:'Klidné tóny',misy:'Zpívající mísy',more:'Moře',dest:'Déšť',nic:'Bez hudby'};
+let mu={k:'klid',v:70,on:true,...store.get('mus',{})},duckT=0,demoT=0;
+const sound=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch{}try{ac??=new(window.AudioContext||window.webkitAudioContext)();ac.resume()?.catch?.(()=>{})}catch{}return ac};
+// Hudba se předem spočítá do zvukové smyčky a hraje přes běžný přehrávač <audio>: ten na iPhonu funguje i v tichém režimu.
+const au=new Audio();au.loop=true;au.setAttribute('playsinline','');
+const volOK=(()=>{au.volume=.5;const x=Math.abs(au.volume-.5)<.01;au.volume=1;return x})(); // iPhone hlasitost přehrávače měnit nedovolí
+const lvl=()=>mu.v/100,pcm=new Map(),key=()=>mu.k+(eve()?1:0);
+let want=false,srcKey='',ramp=0,fadeT=0,lastTry=0;
+const note=t=>{$('mst').textContent=t;$('pst').textContent=want&&run&&!/^Hraje/.test(t)?t:''};
+function wav(d,rate,g,from=0,n=d.length,fade){const b=new ArrayBuffer(44+n*2),v=new DataView(b),w=(o,t)=>[...t].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));
+ w(0,'RIFF');v.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,rate,true);v.setUint32(28,rate*2,true);v.setUint16(32,2,true);v.setUint16(34,16,true);w(36,'data');v.setUint32(40,n*2,true);
+ const o=new Int16Array(b,44);for(let i=0;i<n;i++)o[i]=32767*g*d[(from+i)%d.length]*(fade?(1-i/n)**2:1);return URL.createObjectURL(new Blob([b],{type:'audio/wav'}))}
+function bake(k=mu.k,night=eve()){const id=k+(night?1:0);if(k==='nic')return Promise.reject();if(pcm.has(id))return pcm.get(id);
+ const job=(async()=>{const S=96,OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;let c;try{c=new OC(1,S*24000,24000)}catch{c=new OC(1,S*44100,44100)}
+  const g=c.createGain();g.connect(c.destination);tones(c,g,k,night).sched(S);
+  const buf=await new Promise((ok,no)=>{c.oncomplete=e=>ok(e.renderedBuffer);const p=c.startRendering();p?.then?.(ok,no)}),d=buf.getChannelData(0),R=buf.sampleRate;
+  let e=0;for(let i=0;i<d.length;i++)e+=d[i]*d[i];const q=.17/(Math.sqrt(e/d.length)||1),fi=R*2,fo=R*4;
+  for(let i=0;i<d.length;i++)d[i]=.95*Math.tanh(d[i]*q)*Math.min(1,i/fi,(d.length-1-i)/fo);return{d,R}})();
+ pcm.set(id,job);job.catch(()=>pcm.delete(id));if(pcm.size>3)pcm.delete(pcm.keys().next().value);return job}
+function setSrc(u,k){const o=au.src;au.src=u;srcKey=k;if(o.startsWith('blob:'))setTimeout(()=>URL.revokeObjectURL(o),1000)}
+function play(){lastTry=Date.now();const p=au.play();p?.catch?.(e=>{if(want&&e.name!=='AbortError')note(e.name==='NotAllowedError'?'Telefon přehrávání nepovolil. Klepni na Hudba ještě jednou.':'Hudbu se nepodařilo spustit ('+e.name+').')})}
+au.addEventListener('playing',()=>{if(want&&srcKey!=='ticho')note('Hraje: '+MU[mu.k]+'. Když nic neslyšíš, přidej hlasitost tlačítky na telefonu.')});
+function toLvl(v,sec,then){clearInterval(ramp);if(!volOK){then?.();return}const a=au.volume,t0=Date.now();ramp=setInterval(()=>{const x=Math.min(1,(Date.now()-t0)/(sec*1000||1));au.volume=Math.max(0,Math.min(1,a+(v-a)*x));if(x===1){clearInterval(ramp);then?.()}},40)}
+function musicOn(){if(!mu.on||mu.k==='nic')return;want=true;clearTimeout(fadeT);au.loop=true;const k=key(),sk=k+(volOK?'':'@'+mu.v);
+ if(srcKey===sk){toLvl(lvl(),1);play();return}
+ // přehrávač se musí rozběhnout hned při klepnutí, proto nejdřív krátké ticho
+ if(au.paused||srcKey!=='ticho'){setSrc(wav(new Float32Array(12000),24000,0),'ticho');play()}
+ note('Připravuju zvuk…');
+ bake().then(({d,R})=>{if(!want||key()!==k)return;if(volOK)au.volume=0;setSrc(wav(d,R,volOK?1:lvl()),sk);play();toLvl(lvl(),1.5)},()=>note('Zvuk se nepodařilo připravit.'))}
+function musicOff(sec=1){if(!want)return;want=false;clearTimeout(duckT);note('');
+ if(volOK){toLvl(0,sec,()=>au.pause());return}
+ const k=key();if(sec>3&&srcKey.startsWith(k+'@'))pcm.get(k)?.then(({d,R})=>{if(want)return;const at=au.currentTime;setSrc(wav(d,R,lvl(),Math.floor(at*R),Math.floor(sec*R),true),'konec');au.loop=false;play()});else au.pause()}
+function duck(ms){if(!want)return;clearTimeout(duckT);if(volOK)toLvl(lvl()*.35,.3);duckT=setTimeout(unduck,ms)}
+function unduck(){clearTimeout(duckT);if(!want)return;if(au.paused)play();if(volOK)toLvl(lvl(),1)}
+// když hudbu přeruší hlas nebo hovor, zkusí se znovu spustit
+const nurse=()=>{if(want&&au.paused&&Date.now()-lastTry>2500)play()};
+let warmT=0;const warm=()=>{clearTimeout(warmT);if(mu.on&&mu.k!=='nic')warmT=setTimeout(()=>bake().catch(()=>{}),500)};
+function mform(){$('mk').innerHTML=Object.entries(MU).map(([k,t])=>`<button id="mk-${k}" data-v="${k}" aria-pressed="${mu.k===k}">${t}</button>`).join('');$('vol').value=mu.v;$('mrow').hidden=mu.k==='nic';warm()}
+const endDemo=()=>{clearTimeout(demoT);if(demoT){demoT=0;musicOff(1);$('demo').textContent='Poslechnout ukázku'}};
+const demo=()=>{mu.on=true;musicOn();clearTimeout(demoT);demoT=setTimeout(endDemo,25000);$('demo').textContent='Zastavit ukázku'};
+$('mk').onclick=e=>{const v=e.target.dataset.v;if(!v)return;const was=demoT;endDemo();mu.k=v;mu.on=true;store.set('mus',mu);mform();$('mk-'+v).focus();if(was&&v!=='nic')demo()};
+$('vol').oninput=e=>{mu.v=+e.target.value;store.set('mus',mu);if(volOK&&want)toLvl(lvl(),.1)};
+$('vol').onchange=()=>{if(!volOK&&want)musicOn()};
+$('demo').onclick=()=>demoT?endDemo():demo();
+// přehrávač
+let stopM=()=>{},st=[],ix=0,left=0,prep=true,run=false,last=0,timer=0,voice=store.get('voice',true),ac=null,wl=null,said=false,spent=0;
+const cz=()=>window.speechSynthesis?.getVoices().find(v=>/^cs/i.test(v.lang));
+function say(t){if(!voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='cs-CZ';const v=cz();if(v)u.voice=v;u.rate=eve()?.8:.92;u.volume=eve()?.7:1;u.onstart=()=>duck(t.length*130+2500);u.onend=unduck;speechSynthesis.speak(u)}catch{}}
+function ding(){if(!ac)return;try{const t=ac.currentTime;(eve()?[264,528]:[528,1056]).forEach((f,i)=>{const g=ac.createGain(),s=ac.createOscillator();s.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime((eve()?.06:.16)/(i+1),t+.02);g.gain.exponentialRampToValueAtTime(.0005,t+2);s.connect(g).connect(ac.destination);s.start(t);s.stop(t+2)})}catch{}}
+async function awake(){try{wl=await navigator.wakeLock?.request('screen')}catch{}}
+const vlab=()=>{$('voice').setAttribute('aria-pressed',voice);$('music').setAttribute('aria-pressed',mu.on&&mu.k!=='nic')};
+function step(i){ix=i;const s=st[i],p=by[s.id];prep=true;left=PREP;said=false;
+ stopM();stopM=move($('fig'),p,s.side===2,()=>run,true);$('feelAt').textContent=p.w?'Kde to ucítíš: '+p.w:'';$('nm').textContent=p.n;$('side').textContent=s.side?(s.side===1?'Pravá strana':'Levá strana'):'';$('cue').innerHTML=p.d.split(/(?<=\.) /).map(t=>`<li>${t}</li>`).join('');
+ const n=st[i+1];$('next').textContent=n?'Pak: '+by[n.id].n+(n.side===2?', druhá strana':''):'Poslední pozice';$('prev').disabled=!i;
+ say(s.side===2?p.n+', druhá strana.':p.n+'. '+(s.side?'Pravá strana. ':'')+p.d);tick0()}
+function tick0(){$('time').textContent=prep?'Připrav se':mm(Math.ceil(left)).replace(' min','').replace(' s','');$('time').style.fontSize=prep?'34px':'';$('time').style.lineHeight='64px';
+ const s=st[ix],all=st.reduce((a,x)=>a+x.h+PREP,0),d=st.slice(0,ix).reduce((a,x)=>a+x.h+PREP,0)+(prep?PREP-left:PREP+s.h-left);$('prog').style.width=100*d/all+'%'}
+function tick(){if(!run)return;nurse();const n=Date.now();let dt=(n-last)/1000;last=n;
+ while(dt>0&&run){const u=Math.min(dt,left);left-=u;dt-=u;spent+=u;
+  if(left<=0){if(prep){prep=false;left=st[ix].h;ding()}else if(ix+1<st.length){ding();step(ix+1)}else{ding();finish();return}}}
+ if(!prep&&!said&&st[ix].h>=50&&left<st[ix].h/2){said=true;say(eve()?'Nádech na čtyři. Dlouhý výdech na šest.':'Jsi v půlce. Dýchej klidně.')}
+ tick0()}
+function setRun(r){run=r;last=Date.now();$('pause').textContent=r?'Pauza':'Pokračovat';if(r)musicOn();else{musicOff(1);try{speechSynthesis.cancel()}catch{}}}
+function start(){st=plan.flatMap(s=>by[s.id].s?[{...s,side:1},{...s,side:2}]:[{...s}]);if(!st.length)return;spent=0;
+ endDemo();sound();
+ $('play').hidden=false;vlab();awake();setRun(true);step(0);clearInterval(timer);timer=setInterval(tick,250);$('pause').focus()}
+function close(){stopM();setRun(false);clearInterval(timer);$('play').hidden=true;try{wl?.release()}catch{}wl=null}
+$('start').onclick=start;
+$('pause').onclick=()=>setRun(!run);
+$('skip').onclick=()=>ix+1<st.length?step(ix+1):finish();
+$('prev').onclick=()=>ix&&step(ix-1);
+$('replay').onclick=()=>{const s=st[ix];stopM();stopM=move($('fig'),by[s.id],s.side===2,()=>true,true)};
+$('voice').onclick=()=>{voice=!voice;store.set('voice',voice);vlab();if(!voice){try{speechSynthesis.cancel()}catch{}unduck()}};
+$('music').onclick=()=>{if(mu.k==='nic'){mu.k='klid';mu.on=true}else mu.on=!mu.on;store.set('mus',mu);vlab();mform();if(!mu.on)musicOff(.8);else if(run)musicOn()};
+$('quit').onclick=()=>{if(spent>=60)finish();else close()};
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run){awake();try{ac?.resume()}catch{}}});
+let cur=null;const FE=['Skvěle','Dobře','Unaveně','Něco bolí'];
+function finish(){const m=Math.max(1,Math.round(spent/60));musicOff(eve()?20:6);close();cur={id:'c'+Date.now(),at:Date.now(),min:m,m:o.m,feel:'',plan:plan.map(s=>({id:s.id,h:s.h}))};save(cur);
+ $('dpic').innerHTML=fig(by.odpoc);$('dtxt').textContent=`Máš za sebou ${m} min cvičení.`;$('feel').innerHTML=FE.map(f=>`<button>${f}</button>`).join('')+'<button>Přeskočit</button>';$('done').hidden=false;$('feel').firstChild.focus();$('done').querySelector('h1').textContent=eve()?'Dobrou noc':'Hotovo';say(eve()?'Hotovo. Dobrou noc.':'Hotovo. Děkuju za cvičení.')}
+$('feel').onclick=e=>{if(e.target.tagName!=='BUTTON')return;const f=e.target.textContent;if(FE.includes(f)){cur={...cur,feel:f};save(cur)}$('done').hidden=true;location.hash='historie'};
+// historie: v telefonu a, je-li k dispozici, v účtu
+let loc=store.get('hist',[]),rem=null,col=null,db=null,q=Promise.resolve();
+const items=()=>(rem?[...rem,...loc.filter(l=>!l.ok&&!rem.some(r=>r.id===l.id))]:loc).slice().sort((a,b)=>b.at-a.at);
+const put=x=>{if(!db)return;const{ok:_,...v}=x;q=q.then(()=>db.doc(col+'/'+x.id).set(v)).then(()=>{loc=loc.map(l=>l.id===x.id&&l.feel===x.feel?{...l,ok:1}:l);store.set('hist',loc)}).catch(()=>{$('where').textContent='Do účtu se teď nepodařilo uložit, záznam zůstává v tomto zařízení.'})};
+function save(x){loc=[x,...loc.filter(l=>l.id!==x.id)];store.set('hist',loc);if(rem)rem=rem.filter(r=>r.id!==x.id);put(x);hist()}
+const day=t=>{const d=new Date(t);return new Date(d.getFullYear(),d.getMonth(),d.getDate())};
+function hist(){const h=items(),now=day(Date.now()),mon=new Date(now);mon.setDate(mon.getDate()-(mon.getDay()+6)%7);
+ const days=new Set(h.map(x=>+day(x.at)));let k=0,d=new Date(now);if(!days.has(+d))d.setDate(d.getDate()-1);while(days.has(+d)){k++;d.setDate(d.getDate()-1)}
+ $('nums').innerHTML=[[h.filter(x=>x.at>=+mon).reduce((a,x)=>a+x.min,0),'minut tento týden'],[k,'dní v řadě'],[h.length,'cvičení celkem']].map(([n,t])=>`<div><b>${+n||0}</b>${t}</div>`).join('');
+ const ul=$('hist');ul.textContent='';if(!h.length){ul.innerHTML=`<li style="border:0;display:block;text-align:center"><div style="max-width:260px;margin:auto">${fig(by.sed)}</div><h2>Zatím prázdno</h2><p class="soft" style="margin-top:8px">Po prvním cvičení se tu objeví záznam.</p></li>`;return}
+ for(const x of h){const li=document.createElement('li'),t=document.createElement('div'),b=document.createElement('h3'),s=document.createElement('small');b.textContent=new Date(x.at).toLocaleDateString('cs-CZ',{weekday:'long',day:'numeric',month:'numeric'});s.className='soft';s.textContent=(MD[x.m]?MD[x.m]+', ':'')+x.min+' min'+(x.feel?', '+x.feel.toLowerCase():'');t.append(b,s);
+  const r=document.createElement('button');r.className='tiny';r.textContent='Zopakovat';r.onclick=()=>{const pl=(x.plan||[]).filter(s=>by[s.id]).map(s=>({id:s.id,h:+s.h||30}));if(pl.length){keep();if(MD[x.m])o.m=x.m;form();plan=pl;draw();location.hash='dnes'}};
+  const z=document.createElement('button');z.className='tiny';z.textContent='Smazat';z.onclick=()=>{if(!z.dataset.s){z.dataset.s=1;z.textContent='Opravdu?';setTimeout(()=>{delete z.dataset.s;z.textContent='Smazat'},3000);return}loc=loc.filter(l=>l.id!==x.id);store.set('hist',loc);if(rem)rem=rem.filter(l=>l.id!==x.id);if(db)q=q.then(()=>db.doc(col+'/'+x.id).delete()).catch(()=>{});hist()};
+  li.append(t,r,z);ul.append(li)}}
+$('where').textContent='Historie se ukládá v tomto zařízení.';
+(async()=>{try{const[d,u]=await Promise.all([window.claude?.use('db'),window.claude?.use('user')]);const id=await u?.id();if(!d||!id)return;col='data/users/'+id;db=d;
+ let first=true;db.collection(col).onSnapshot(s=>{if(s.metadata?.fromCache&&!s.docs.length)return;rem=s.docs.map(x=>x.data());$('where').textContent='Historie se ukládá soukromě do tvého účtu.';if(first){first=false;loc.filter(l=>!l.ok).forEach(put)}hist()},()=>{})}catch{}})();
+// pozice
+let fl='';function lib(){$('flt').innerHTML=Object.entries({'':'Všechny',s:'Stabilizace',...AR}).map(([k,t])=>`<button data-v="${k}" aria-pressed="${k===fl}">${t}</button>`).join('');const l=P.filter(p=>!fl||(fl==='s'?p.ph===5:p.a.includes(fl)));$('cnt').textContent=`${P.length} pozic a k čemu jsou dobré`;
+ $('lib').innerHTML=l.map(p=>`<article><div class="pic">${fig(p,0,1)}</div><h3>${p.n}</h3><p class="soft">${['','Lehká','Střední','Náročná'][p.e]}${p.x?', zatěžuje '+[...p.x].map(c=>SV[c].toLowerCase()).join(' a '):''}</p><p style="margin-top:4px">${p.d}</p><p class="fe">Kde to ucítíš: ${p.w}</p>${p.s0||p.g?`<button class="alt sm" data-m="${p.id}">Ukázat pohyb</button>`:""}</article>`).join('')}
+$('lib').onclick=e=>{const m=e.target.dataset.m;if(m)move(e.target.closest('article').querySelector('.pic'),by[m],0,()=>true)};
+$('flt').onclick=e=>{if(e.target.dataset.v!==undefined){fl=e.target.dataset.v;lib()}};
+function route(){const v=['pozice','historie'].find(x=>'#'+x===location.hash)||'dnes';for(const x of['dnes','pozice','historie'])$('v-'+x).hidden=x!==v;for(const a of document.querySelectorAll('nav a'))a.hash==='#'+v?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current');scrollTo(0,0)}
+addEventListener('hashchange',route);
+function boot(d){d=d||{};if(MD[d.m])o.m=d.m;form();mform();if(Array.isArray(d.plan)&&d.plan.length){plan=d.plan}else make();draw();lib();hist();route()}
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({plan,m:o.m}));hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+</script></body></html>
