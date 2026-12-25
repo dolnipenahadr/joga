@@ -1,6 +1,6 @@
 // Uloží aplikaci do telefonu, aby běžela bez internetu. S internetem se vždy načte nejnovější verze.
 // Hlas má vlastní úložiště, aby se s každou úpravou aplikace nestahoval znovu.
-const V='joga-dd61305d',A=['./', 'manifest.webmanifest', 'ikona-180.png', 'ikona-192.png', 'ikona-512.png', 'figtree-latin-ext.woff2', 'figtree-latin.woff2', 'gabarito-latin-ext.woff2', 'gabarito-latin.woff2'],H='hlas-3e65b722',HA=['nikol.mp3', 'nikol.json'];
+const V='joga-c878fa3c',A=['./', 'manifest.webmanifest', 'ikona-180.png', 'ikona-192.png', 'ikona-512.png', 'figtree-latin-ext.woff2', 'figtree-latin.woff2', 'gabarito-latin-ext.woff2', 'gabarito-latin.woff2'],H='hlas-3e65b722',HA=['nikol.mp3', 'nikol.json'];
 const hlas=async()=>{const c=await caches.open(H);for(const u of HA)if(!await c.match(u))await c.add(new Request(u,{cache:'no-cache'}))};
 self.addEventListener('install',e=>e.waitUntil(caches.open(V).then(c=>c.addAll(A.map(u=>new Request(u,{cache:'reload'})))).then(()=>hlas().catch(()=>{})).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>(x.startsWith('joga-')&&x!==V)||(x.startsWith('hlas-')&&x!==H)).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
