@@ -454,7 +454,19 @@ $('demo').onclick=()=>demoT?endDemo():demo();
 // přehrávač
 let stopM=()=>{},st=[],ix=0,left=0,prep=true,run=false,last=0,timer=0,voice=store.get('voice',true),ac=null,wl=null,said=false,ten=false,spent=0;
 const cz=()=>window.speechSynthesis?.getVoices().find(v=>/^cs/i.test(v.lang));
-function say(t){if(!voice||!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='cs-CZ';const v=cz();if(v)u.voice=v;u.rate=eve()?.8:.92;u.volume=eve()?.7:1;u.onstart=()=>duck(t.length*130+2500);u.onend=unduck;speechSynthesis.speak(u)}catch{}}
+// Namluvený hlas: nikol.mp3 drží všechny klipy za sebou, nikol.json říká, kde který text začíná. Když chybí, mluví hlas telefonu.
+const vo=new Audio();vo.setAttribute('playsinline','');let clips=null,vq=[],vtext='',vurl='';
+const loadVoice=()=>Promise.all(['nikol.json','nikol.mp3'].map(u=>fetch(u).then(r=>{if(!r.ok)throw 0;return u.endsWith('n')?r.json():r.blob()}))).then(([j,b])=>{clips=new Map(j.map(([t,a,n,sec])=>[t,{b:b.slice(a,a+n,'audio/mpeg'),sec}]))});
+loadVoice().catch(()=>setTimeout(()=>loadVoice().catch(()=>{}),5000));
+function find(t){const q=[];while(clips&&t){const k=[...clips.keys()].filter(x=>t.startsWith(x)).sort((a,b)=>b.length-a.length)[0];if(!k)return null;q.push(clips.get(k));t=t.slice(k.length).trim()}return q.length?q:null}
+function hush(){vq=[];vtext='';vo.pause();try{speechSynthesis.cancel()}catch{}}
+function clip(){const c=vq.shift();if(!c){vtext='';unduck();return}const old=vurl;vo.src=vurl=URL.createObjectURL(c.b);if(old)URL.revokeObjectURL(old);
+ vo.playbackRate=vo.defaultPlaybackRate=eve()?.9:1;vo.volume=eve()?.8:1;const t=vtext;vo.play()?.catch?.(e=>{if(e.name!=='AbortError'&&t&&t===vtext){hush();speak(t)}})}
+vo.onended=()=>{if(vtext)clip()};
+// iPhone dovolí přehrávači mluvit později jen tehdy, když se rozběhl při klepnutí
+const unlockVoice=()=>{if(clips||!voice)return;vo.src=wav(new Float32Array(2400),24000,0);vo.play()?.catch?.(()=>{})};
+function say(t){if(!voice)return;hush();const q=find(t);if(!q){speak(t);return}vtext=t;vq=q;duck(q.reduce((a,c)=>a+c.sec,0)*1150+600);clip()}
+function speak(t){if(!window.speechSynthesis)return;try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='cs-CZ';const v=cz();if(v)u.voice=v;u.rate=eve()?.8:.92;u.volume=eve()?.7:1;u.onstart=()=>duck(t.length*130+2500);u.onend=unduck;speechSynthesis.speak(u)}catch{}}
 function ding(){if(!ac)return;try{const t=ac.currentTime;(eve()?[264,528]:[528,1056]).forEach((f,i)=>{const g=ac.createGain(),s=ac.createOscillator();s.frequency.value=f;g.gain.setValueAtTime(0,t);g.gain.linearRampToValueAtTime((eve()?.06:.16)/(i+1),t+.02);g.gain.exponentialRampToValueAtTime(.0005,t+2);s.connect(g).connect(ac.destination);s.start(t);s.stop(t+2)})}catch{}}
 async function awake(){try{wl=await navigator.wakeLock?.request('screen')}catch{}}
 const vlab=()=>{$('voice').setAttribute('aria-pressed',voice);$('music').setAttribute('aria-pressed',mu.on&&mu.k!=='nic')};
@@ -475,17 +487,17 @@ function tick(){if(!run)return;nurse();const n=Date.now();let dt=(n-last)/1000;l
  if(!prep&&sil()&&!ten&&SI[st[ix].id]&&st[ix].h>=30&&left<=10){ten=true;say('Ještě deset sekund.')}
  if(!prep&&!said&&st[ix].h>=50&&left<st[ix].h/2){said=true;say(eve()?'Nádech na čtyři. Dlouhý výdech na šest.':'Jsi v půlce. Dýchej klidně.')}
  tick0()}
-function setRun(r){run=r;last=Date.now();$('pause').textContent=r?'Pauza':'Pokračovat';if(r)musicOn();else{musicOff(1);try{speechSynthesis.cancel()}catch{}}}
+function setRun(r){run=r;last=Date.now();$('pause').textContent=r?'Pauza':'Pokračovat';if(r){musicOn();if(vtext)vo.play()?.catch?.(()=>{})}else{musicOff(1);vo.pause();try{speechSynthesis.cancel()}catch{}}}
 function start(){st=plan.flatMap(s=>by[s.id].bl?steps(s):by[s.id].s?[{...s,side:1},{...s,side:2}]:[{...s}]);if(!st.length)return;spent=0;
- endDemo();sound();
+ endDemo();sound();hush();unlockVoice();
  $('play').hidden=false;vlab();awake();setRun(true);step(0);clearInterval(timer);timer=setInterval(tick,250);$('pause').focus()}
-function close(){stopM();setRun(false);clearInterval(timer);$('play').hidden=true;try{wl?.release()}catch{}wl=null}
+function close(){stopM();setRun(false);hush();clearInterval(timer);$('play').hidden=true;try{wl?.release()}catch{}wl=null}
 $('start').onclick=start;
 $('pause').onclick=()=>setRun(!run);
 $('skip').onclick=()=>ix+1<st.length?step(ix+1):finish();
 $('prev').onclick=()=>ix&&step(ix-1);
 $('replay').onclick=()=>{const s=st[ix];stopM();if(s.q){stopM=flowMove($('fig'),s,s.first?null:st[ix-1],()=>true);return}stopM=move($('fig'),by[s.id],s.side===2,()=>true,true)};
-$('voice').onclick=()=>{voice=!voice;store.set('voice',voice);vlab();if(!voice){try{speechSynthesis.cancel()}catch{}unduck()}};
+$('voice').onclick=()=>{voice=!voice;store.set('voice',voice);vlab();if(!voice){hush();unduck()}};
 $('music').onclick=()=>{if(mu.k==='nic'){mu.k='klid';mu.on=true}else mu.on=!mu.on;store.set('mus',mu);vlab();mform();if(!mu.on)musicOff(.8);else if(run)musicOn()};
 $('quit').onclick=()=>{if(spent>=60)finish();else close()};
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&run){awake();try{ac?.resume()}catch{}}});
